@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
+
+.origin-menu-toggle {
+    position: fixed;
+    top: 24px;
+    left: 26px;
+    z-index: 1003;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(8, 10, 14, 0.62);
+    color: #ffffff;
+
+    font: 600 0.68rem/1 "DM Sans", Arial, sans-serif;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    list-style: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.origin-menu-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.origin-menu-toggle:hover,
+.origin-menu[open] > .origin-menu-toggle {
+    border-color: rgba(255, 255, 255, 0.65);
+    background: rgba(8, 10, 14, 0.9);
+}
+
+.origin-menu-icon {
+    display: grid;
+    gap: 4px;
+    width: 15px;
+}
+
+.origin-menu-icon span {
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+}
+
+.origin-menu[open] > .origin-menu-toggle .origin-menu-icon span:first-child {
+    transform: translateY(2.5px) rotate(45deg);
+}
+
+.origin-menu[open] > .origin-menu-toggle .origin-menu-icon span:last-child {
+    transform: translateY(-2.5px) rotate(-45deg);
+}
+
+.origin-navigation {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1001;
+
+    box-sizing: border-box;
+    width: min(310px, 88vw);
+    padding: 94px 44px 38px;
+    overflow-y: auto;
+
+    background: linear-gradient(
+        90deg,
+        rgba(7, 8, 13, 0.96) 0%,
+        rgba(7, 8, 13, 0.88) 76%,
+        rgba(7, 8, 13, 0) 100%
+    );
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-14px);
+    transition:
+        opacity 0.16s ease,
+        visibility 0.16s ease,
+        transform 0.16s ease;
+}
+
+.origin-menu[open] > .origin-navigation {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.origin-menu--enhanced[open]:not(.is-open) > .origin-navigation {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-14px);
+}
+
+.origin-navigation-brand {
+    margin-bottom: 25px;
+    font: 700 0.82rem/1.2 "DM Sans", Arial, sans-serif;
+    letter-spacing: 0.28em;
+}
+
+.origin-navigation-brand span {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+}
+
+.origin-navigation-list {
+    counter-reset: origin-nav;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.origin-navigation-list > a {
+    counter-increment: origin-nav;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: baseline;
+
+    color: rgba(255, 255, 255, 0.72);
+    font: 500 0.98rem/1.3 "DM Sans", Arial, sans-serif;
+    text-decoration: none;
+    transition: color 0.18s ease, padding 0.18s ease;
+}
+
+.origin-navigation-list > a::before {
+    content: counter(origin-nav, decimal-leading-zero);
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.origin-navigation-list > a:hover,
+.origin-navigation-list > a:focus-visible {
+    padding-left: 4px;
+    color: #ffffff;
+}
+
+.origin-navigation-list .origin-navigation-sublist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: -2px 0 2px 28px;
+}
+
+.origin-navigation-sublist a {
+    color: rgba(255, 255, 255, 0.56);
+    font: 500 0.82rem/1.35 "DM Sans", Arial, sans-serif;
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.origin-navigation-sublist a:hover,
+.origin-navigation-sublist a:focus-visible {
+    color: #ffffff;
+}
+
+.origin-navigation-list a:focus-visible,
+.origin-navigation-sublist a:focus-visible,
+.origin-menu-toggle:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+.origin-navigation-list > .origin-navigation-cta {
+    margin-top: 3px;
+}
+
+@media (max-width: 700px) {
+    .origin-menu-toggle {
+        top: 16px;
+        left: 16px;
+    }
+
+    .origin-navigation {
+        width: min(290px, 88vw);
+        padding: 82px 32px 28px;
+        background: linear-gradient(
+            90deg,
+            rgba(7, 8, 13, 0.98) 0%,
+            rgba(7, 8, 13, 0.9) 84%,
+            rgba(7, 8, 13, 0) 100%
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .origin-menu-toggle,
+    .origin-menu-icon span,
+    .origin-navigation,
+    .origin-navigation-list a,
+    .origin-navigation-sublist a {
+        transition: none;
+    }
+}
